@@ -1,0 +1,40 @@
+ARMS TEST CHECKLIST  (tick each one; screenshot the ones marked [S] for the report)
+
+GUEST (not logged in)
+[ ] [S] http://localhost:5173 shows landing page with live figures
+[ ] Footer shows Grievance Redressal Officer; Terms and Privacy pages open
+[ ] Cookie banner appears; "Save my choice" hides it
+[ ] Typing /dashboard in the address bar sends you to Sign in
+[ ] [S] Typing /nonsense shows the custom 404 page
+
+STUDENT (student_ananya)
+[ ] [S] Dashboard shows only own figures
+[ ] New record: create a mentorship request (try fewer than 20 characters: error shows)
+[ ] New record: create a contribution (try 50 rupees: error shows)
+[ ] Events: open an event, Register, then Cancel my registration
+[ ] Chapters: Join a chapter, then Leave
+[ ] No "New chapter"/"New event" option, no status buttons on detail pages
+[ ] [S] My account: edit city and save; Download my data works
+[ ] Opening http://localhost:8000/api/donations/ in a new tab shows only her own rows
+
+MANAGER (mgr_mentorship)
+[ ] [S] Mentorship list shows all requests; open a Pending one
+[ ] Accept without choosing a mentor: error. Choose Meera, Accept, then Mark as completed
+[ ] Decline a different request
+[ ] Chapters: can view but has no Edit button (other department)
+
+MANAGER (mgr_giving) - mark a pledge as received
+MANAGER (mgr_events) - create an event, edit it, close registration
+MANAGER (mgr_chapters) - create and edit a chapter
+
+SUPER ADMIN (admin)
+[ ] Sees every record; Delete record button appears only for admin
+[ ] [S] Browsable API: http://localhost:8000/api/chapters/ while logged in at /admin
+
+ERASURE (register a throwaway account first)
+[ ] Register, make a contribution, then My account > Erase my account
+[ ] Log in as admin: the contribution still exists, donor shown as "Former member"
+
+SECURITY
+[ ] Log out, then open http://localhost:8000/api/chapters/ : 401 not-authenticated
+[ ] Log in as a student, open http://localhost:8000/api/departments/1/records/ : 403

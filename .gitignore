@@ -1,0 +1,12 @@
+# secrets and local-only files (never upload these)
+.env
+**/.env
+venv/
+**/venv/
+__pycache__/
+*.pyc
+db.sqlite3
+node_modules/
+**/node_modules/
+staticfiles/
+.vscode/

@@ -1,0 +1,64 @@
+ARMS DEPLOYMENT: GITHUB AND RENDER (read DEPLOY section in chat too)
+
+STEP 0  BACKUP (so nothing is lost)
+  Copy your whole "Arms-Portal" folder and paste it somewhere else (for example Documents). Rename the copy "Arms-Portal-BACKUP".
+
+STEP 1  ADD THE UPDATE FILES
+  1. Extract deploy-update.zip.
+  2. Open the extracted folder, select everything inside, and copy it.
+  3. Open your project folder that contains "backend" and "frontend" (Arms-Portal > arms-portal) and paste.
+  4. When Windows asks, click "Replace the files in the destination". Your .env file is not in the update, so it stays safe.
+
+STEP 2  INSTALL THE NEW PACKAGES AND BUILD THE SITE (VS Code)
+  Terminal 1 (backend):
+    cd Arms-Portal\arms-portal\backend
+    venv\Scripts\activate
+    pip install -r requirements.txt
+  Terminal 2 (frontend):
+    cd Arms-Portal\arms-portal\frontend
+    npm run build
+  You should see "built in ..." and a new folder frontend\dist.
+
+STEP 3  TEST LOCALLY (production style)
+  Terminal 1:  python manage.py runserver
+  Chrome: open localhost:8000  (port 8000, not 5173). You should see the landing page. Sign in as student_ananya. If it works, continue.
+
+STEP 4  GITHUB
+  1. Install Git: https://git-scm.com/download/win  (click Next on every screen). Close and reopen VS Code. Check with:  git --version
+  2. github.com > Sign up (or Sign in).
+  3. Top right "+" > New repository. Name: arms-portal. Choose Public. Do NOT tick README, .gitignore or license. Click Create repository. Copy the address that looks like https://github.com/YOURNAME/arms-portal.git
+  4. In a VS Code terminal:
+       cd Arms-Portal\arms-portal
+       dir          (you must see backend, frontend, render.yaml)
+       git init
+       git config user.name "Keerthana R"
+       git config user.email "your email"
+       git add .
+       git status   (backend\.env, venv and node_modules must NOT be listed; frontend\dist MUST be listed)
+       git commit -m "ARMS portal"
+       git branch -M main
+       git remote add origin https://github.com/YOURNAME/arms-portal.git
+       git push -u origin main
+     A browser window may ask you to sign in to GitHub. Sign in and allow.
+  5. Refresh the GitHub page. Check that these exist: render.yaml, backend, frontend\dist, backend\portal\migrations\0001_initial.py. Check that backend\.env does NOT exist.
+
+STEP 5  RENDER
+  1. render.com > Get Started > sign up with GitHub. Allow access.
+  2. Top right "New +" > Blueprint.
+  3. Connect your GitHub account if asked. Under repositories, select arms-portal and click Connect.
+  4. Render reads render.yaml and shows one web service (arms-portal) and one database (arms-db). Click Apply (or Deploy Blueprint).
+  5. Wait 5 to 10 minutes. Click the service arms-portal > Logs. Wait for "Your service is live".
+  6. The link is shown at the top of the service page (https://arms-portal-xxxx.onrender.com). Open it. The first load can take about a minute.
+  7. Sign in as student_ananya / Member@12345 to confirm.
+
+TO UPDATE LATER
+  cd Arms-Portal\arms-portal
+  git add .
+  git commit -m "update"
+  git push
+  Render redeploys by itself. If you change anything in frontend\src, run npm run build first.
+
+IMPORTANT FACTS ABOUT THE FREE PLAN
+  - The site sleeps after 15 minutes without visitors. The next visit takes about a minute. Open the link yourself a few minutes before your sir checks it.
+  - The free Render database expires 30 days after it is created and has no backups. Your local PostgreSQL data on your laptop is never touched.
+  - Never click Delete on the Render database or service.

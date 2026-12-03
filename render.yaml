@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: arms-portal
+    runtime: python
+    plan: free
+    buildCommand: bash backend/build.sh
+    startCommand: cd backend && gunicorn arms_project.wsgi:application --bind 0.0.0.0:$PORT
+    envVars:
+      - key: DEBUG
+        value: "False"
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: arms-db
+          property: connectionString
+
+databases:
+  - name: arms-db
+    databaseName: arms_db
+    user: arms
+    plan: free
